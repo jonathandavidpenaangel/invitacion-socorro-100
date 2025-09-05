@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación – 100 años de Doña Socorro Torres Viviescas</title>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fcfaf6;
+      --paper: #ffffff;
+      --ink: #2b2b2b;
+      --muted: #6e6e6e;
+      --gold: #caa25f;
+      --accent: #8b6b3b;
+      --soft: rgba(202,162,95,.10);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    *{ box-sizing: border-box; }
+    html, body{
+      margin:0; padding:0; background:var(--bg); color:var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .container{ width:min(1000px, 92vw); margin:0 auto; padding: 28px 0 60px; }
+
+    /* HERO */
+    .hero{ margin-top: 18px; border-radius: var(--radius); overflow: hidden;
+      background: radial-gradient(900px 400px at 100% 0%, rgba(139,107,59,.10), transparent 60%),
+                  linear-gradient(180deg, #fff, #f9f4ea);
+      position: relative; box-shadow: var(--shadow); }
+    .hero-inner{ display:grid; grid-template-columns: 1.1fr .9fr; gap: 28px; padding: clamp(22px, 4vw, 40px); }
+    @media (max-width: 860px){ .hero-inner{ grid-template-columns: 1fr; } }
+    .badge{ display:inline-block; padding: 6px 12px; border:1px solid var(--gold); color: var(--accent); background: #fffdf7;
+      border-radius: 999px; font-size: 13px; letter-spacing:.05em; }
+
+    h1, .script-title{ font-family: "Monotype Corsiva", "Brush Script MT", "Great Vibes", "Playfair Display", cursive, serif;
+      font-weight: 600; font-size: clamp(28px, 4.6vw, 56px); line-height: 1.1; margin: 10px 0 8px; letter-spacing: .02em; }
+    .subtitle{ color: var(--muted); font-size: clamp(14px, 2.2vw, 18px); margin-bottom: 16px;
+      font-family: Georgia, "Times New Roman", Times, serif; font-style: italic; }
+
+    .ornament{ height: 10px; margin: 18px 0 8px; opacity:.6; }
+
+    .hero-card{ background: #fff; border: 1px solid #eee3cf; border-radius: var(--radius); padding: 16px;
+      box-shadow: 0 6px 18px rgba(202,162,95,.15); }
+    .row{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top: 12px; }
+    @media (max-width: 680px){ .row{ grid-template-columns: 1fr; } }
+    .pill{ background: var(--soft); border: 1px dashed #e6d7b7; border-radius: 12px; padding: 12px; font-size: 14px; }
+
+    .countdown{ display:flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; }
+    .timebox{ background:#fff; border:1px solid #eee3cf; border-radius: 12px; min-width: 88px; text-align:center;
+      padding: 10px 8px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .timebox .num{ font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .timebox .lab{ font-size: 12px; color: var(--muted); letter-spacing:.03em; }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px; }
+    .btn{ appearance:none; border:none; cursor:pointer; padding: 12px 16px; border-radius: 12px; font-weight: 600;
+      box-shadow: var(--shadow); transition: transform .08s ease, box-shadow .2s ease;
+      background: #fff; border:1px solid #eee3cf; color: var(--accent); }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 26px rgba(0,0,0,.08); }
+    .btn-primary{ background: var(--gold); color: #fff; border-color: transparent; }
+    .btn-ghost{ background: transparent; border:1px dashed #e6d7b7; color: var(--accent); }
+
+    section{ margin-top: 36px; }
+    .card{ background: var(--paper); border: 1px solid #eee3cf; border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: clamp(16px, 2.6vw, 22px); }
+    .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 860px){ .grid-2{ grid-template-columns: 1fr; } }
+    .label{ font-size: 12px; letter-spacing:.06em; color: var(--muted); text-transform: uppercase; }
+    .value{ font-weight: 600; }
+    .rule{ height:1px; background: #eee3cf; margin: 14px 0; }
+    .note{ font-size: 13px; color: var(--muted); }
+    .small{ font-size: 12px; color: var(--muted); }
+    footer{ text-align:center; color:var(--muted); margin-top:26px; }
+
+    /* Homenaje */
+    .tribute{ text-align: center; background: linear-gradient(180deg, #fff, #fdf8ee); border: 1px solid #eee3cf;
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(16px, 2.6vw, 22px); }
+    .tribute .lead{ font-family: Georgia, "Times New Roman", Times, serif; font-style: italic; color: var(--accent);
+      font-size: clamp(16px, 2.4vw, 22px); margin: 6px 0 12px; }
+    .names{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; justify-items: center; }
+    @media (max-width: 520px){ .names{ grid-template-columns: 1fr; } }
+    .names span{ display: block; padding: 8px 12px; border-radius: 12px; border: 1px dashed #e6d7b7;
+      background: var(--soft); font-weight: 600; }
+
+    h2, h3 { font-family: "Monotype Corsiva", "Brush Script MT", Georgia, "Playfair Display", cursive, serif;
+      font-style: italic; color: var(--accent); font-weight: 600; letter-spacing: .02em; }
+    /* Change labels to Palatino stack */
+    .label { 
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", serif; 
+      font-style: italic; 
+      color: var(--accent); 
+      letter-spacing: .04em;
+    }
+    .value { font-family: Georgia, "Monotype Corsiva", "Brush Script MT", serif; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge">¡Celebramos 100 años!</span>
+          <h1>Doña <span style="color:var(--accent)">Socorro Torres Viviescas</span></h1>
+          <p class="subtitle">“Un siglo de amor, historias y alegría. Acompáñanos a honrar su vida.”</p>
+          <svg class="ornament" viewBox="0 0 300 10" preserveAspectRatio="none">
+            <path d="M0 5 C60 2, 120 8, 180 5 S240 2, 300 5" fill="none" stroke="rgba(202,162,95,.6)" stroke-width="2" />
+          </svg>
+
+          <div class="hero-card">
+            <div class="row">
+              <div class="pill"><strong>Fecha:</strong> <span class="value">1 de noviembre de 2025</span></div>
+              <div class="pill"><strong>Hora:</strong> <span class="value">1:00 p. m.</span></div>
+              <div class="pill"><strong>Lugar:</strong> <span class="value">Salón Comunal – Barrio Ciudad Berna</span></div>
+            </div>
+
+            <!-- CONTADOR -->
+            <div id="countdown" class="countdown" data-date="2025-11-01T13:00:00-05:00">
+              <div class="timebox"><div class="num" id="d">–</div><div class="lab">Días</div></div>
+              <div class="timebox"><div class="num" id="h">–</div><div class="lab">Horas</div></div>
+              <div class="timebox"><div class="num" id="m">–</div><div class="lab">Min</div></div>
+              <div class="timebox"><div class="num" id="s">–</div><div class="lab">Seg</div></div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="playMusic">🎵 Música</button>
+              <a class="btn" href="#rsvp">Confirmar asistencia</a>
+              <a class="btn btn-ghost" href="#detalles">Ver detalles</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foto -->
+        <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:260px;">
+          <div style="width:100%">
+            <img src="Foto1.jpg" alt="Foto de Doña Socorro"
+                 style="width:100%;max-height:340px;object-fit:cover;border-radius:14px;border:1px solid #eee3cf;box-shadow:0 10px 22px rgba(0,0,0,.08)">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Homenaje -->
+    <section class="tribute">
+      <div class="script-title">Invitados con cariño por sus hijos</div>
+      <div class="lead">Honrando la vida de nuestra madre <br><strong>Socorro Torres Viviescas</strong></div>
+      <div class="names">
+        <span>Arnulfo Peña Torres</span>
+        <span>Yolanda Peña Torres</span>
+        <span>Oscar Peña Torres</span>
+        <span>Edgar Peña Torres</span>
+      </div>
+    </section>
+
+    <!-- DETALLES -->
+    <section id="detalles" class="grid-2">
+      <div class="card">
+        <h2>Detalles del evento</h2>
+        <div class="rule"></div>
+        <div class="grid-2">
+          <div><div class="label">Fecha y hora</div><div class="value">Sábado 1 de noviembre de 2025 · 1:00 p. m.</div></div>
+          <div><div class="label">Recepción</div><div class="value">Salón comunal Barrio Ciudad Berna</div></div>
+          <div style="grid-column:1/-1"><div class="label">Dirección</div><div class="value">Calle 8 Sur # 11A-39 · Parque Central · Bogotá</div></div>
+          <div style="grid-column:1/-1"><div class="label">Nota</div><div class="value">Favor confirmar asistencia.</div></div>
+        </div>
+        <p class="note" style="margin-top:14px;">Sugerimos llegar 15 minutos antes.</p>
+      </div>
+      <div class="card">
+  <h3>¿Cómo llegar?</h3>
+  <div class="rule"></div>
+  <div style="aspect-ratio:16/9; border:1px solid #eee3cf; border-radius:12px; overflow:hidden;">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.048398709749!2d-74.09357978869149!3d4.585335195370026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f994578b63a3d%3A0x9c6f94f2546d04e!2sSal%C3%B3n%20Comunal%20Ciudad%20Berna!5e0!3m2!1ses-419!2sco!4v1757039865770!5m2!1ses-419!2sco"
+      width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <a class="btn" target="_blank" rel="noopener"
+     href="https://www.google.com/maps/place/Sal%C3%B3n+Comunal+Ciudad+Berna/@4.585335,-74.09358,17z/">
+     Abrir en Google Maps
+  </a>
+</div>
+
+    </section>
+
+    <!-- VESTIMENTA -->
+    <section class="card">
+      <h2>Código de vestimenta</h2>
+      <div class="rule"></div>
+      <p>Elegante sobrio. Paleta sugerida en tonos <strong>dorado</strong>, beige y tierra. Evitar <strong>blanco total</strong>.</p>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="card">
+      <h2>Confirmación de asistencia</h2>
+      <div class="rule"></div>
+      <p>Por favor confirma tu asistencia. ¡Gracias!</p>
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://forms.gle/nMh2dzaa2GZp2sby6">
+  Confirmar asistencia
+</a>
+
+    </section>
+
+    <footer><p class="small">Con cariño de toda la familia • Gracias por acompañarnos 💛</p></footer>
+  </div>
+
+  <!-- AUDIO (tu archivo Musica2.mp3) -->
+  <audio id="bgm" src="Musica2.mp3" preload="auto"></audio>
+
+  <script>
+    (function(){
+      const root = document.getElementById('countdown');
+      if(!root) return;
+      const target = new Date(root.getAttribute('data-date'));
+      const d=document.getElementById('d'), h=document.getElementById('h'), m=document.getElementById('m'), s=document.getElementById('s');
+      function pad(n){return String(n).padStart(2,'0');}
+      function tick(){
+        const now=new Date(), diff=target-now;
+        if(diff<=0){d.textContent=h.textContent=m.textContent=s.textContent="00"; return;}
+        d.textContent=pad(Math.floor(diff/86400000));
+        h.textContent=pad(Math.floor(diff%86400000/3600000));
+        m.textContent=pad(Math.floor(diff%3600000/60000));
+        s.textContent=pad(Math.floor(diff%60000/1000));
+      }
+      setInterval(tick,1000); tick();
+    })();
+
+    (function(){
+      const audio=document.getElementById('bgm');
+      const btn=document.getElementById('playMusic');
+      if(!audio||!btn) return;
+      let playing=false;
+      btn.addEventListener('click',async()=>{
+        try{
+          if(!playing){await audio.play(); playing=true; btn.textContent='⏸️ Pausar';}
+          else{audio.pause(); playing=false; btn.textContent='🎵 Música';}
+        }catch(e){alert('No se pudo reproducir el audio.');}
+      });
+    })();
+  </script>
+</body>
+</html>
